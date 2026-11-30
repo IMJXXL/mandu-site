@@ -1,0 +1,4 @@
+User-agent: *
+Allow: /
+
+Sitemap: https://imjxxl.github.io/Mandu/sitemap.xml

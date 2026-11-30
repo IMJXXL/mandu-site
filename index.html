@@ -1,0 +1,600 @@
+<!DOCTYPE html>
+<html lang="zh-CN" data-theme="light">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>漫读 - 安卓漫画阅读器 | 网盘直连·画质增强·墨水屏适配</title>
+<meta name="description" content="漫读是一款不内置任何资源的纯本地安卓漫画阅读器:支持 PDF、ZIP/CBZ、EPUB、MOBI,直连你自己的网盘与 NAS,适配手机、折叠屏、平板与墨水屏,支持的设备可原生调用刷新波形,内置画质增强与隐私空间。收费版 ¥14.9 一次性买断,另有 1.5 免费系列。小说引擎即将上线。">
+<meta name="keywords" content="漫读,漫画阅读器,安卓漫画app,本地漫画,漫画app,EPUB阅读器,MOBI,WebDAV漫画,墨水屏阅读,画质增强">
+<meta name="applicable-device" content="pc,mobile">
+<meta http-equiv="Cache-Control" content="no-transform">
+<meta property="og:title" content="漫读 - 安卓漫画阅读器">
+<meta property="og:description" content="网盘直连,画质增强,隐私空间。¥14.9 一次性买断,1.5 免费系列永久免费。">
+<meta property="og:type" content="website">
+<meta property="og:image" content="app-icon.png">
+<link rel="canonical" href="https://imjxxl.github.io/Mandu/">
+<link rel="icon" type="image/png" href="app-icon.png">
+<style>
+/* 豆包真好用，感谢豆包帮我重新规划我写的这个网页，AI确实比一般人写的代码规整*/
+/* ============ 设计令牌 ============ */
+:root{
+  --bg:#f7f5ee;            /* 暖纸色 */
+  --bg-soft:#fcfaf2;
+  --surface:#ffffff;
+  --ink:#1c1c1c;
+  --ink-2:#56564e;
+  --ink-3:#8a8a80;
+  --line:#e7e2d4;
+  --line-strong:#d8d2bf;
+  --accent:#b93826;        /* 印泥朱红 */
+  --accent-ink:#94291b;
+  --accent-soft:#f6e8e4;
+  --green:#3e6b4f;
+  --green-soft:#e7efe6;
+  --term-bg:#141414;
+  --term-text:#d6d3c8;
+  --term-green:#7fb069;
+  --term-muted:#8a877c;
+  --shadow:0 1px 2px rgba(28,28,28,.04),0 8px 24px -12px rgba(28,28,28,.12);
+  --shadow-lift:0 2px 4px rgba(28,28,28,.05),0 16px 40px -16px rgba(28,28,28,.18);
+  --radius:16px;
+  --serif:Georgia,"Times New Roman","Songti SC","STSong",SimSun,serif;
+  --sans:system-ui,-apple-system,"Segoe UI","Microsoft YaHei","PingFang SC",sans-serif;
+  --mono:"Cascadia Code",Consolas,"JetBrains Mono",monospace;
+}
+html[data-theme="dark"]{
+  --bg:#1c1c1c;
+  --bg-soft:#202020;
+  --surface:#242424;
+  --ink:#ededed;
+  --ink-2:#b5b5ac;
+  --ink-3:#84847b;
+  --line:#343430;
+  --line-strong:#454440;
+  --accent:#e0705c;
+  --accent-ink:#f08a77;
+  --accent-soft:#3a2a26;
+  --green:#8fb996;
+  --green-soft:#263328;
+  --term-bg:#111111;
+  --term-text:#c9c6bb;
+  --shadow:0 1px 2px rgba(0,0,0,.3),0 8px 24px -12px rgba(0,0,0,.5);
+  --shadow-lift:0 2px 4px rgba(0,0,0,.35),0 16px 40px -16px rgba(0,0,0,.6);
+}
+*{margin:0;padding:0;box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{
+  font-family:var(--sans);
+  background:var(--bg);
+  color:var(--ink);
+  line-height:1.7;
+  -webkit-font-smoothing:antialiased;
+  transition:background .3s ease,color .3s ease;
+}
+/* 纸张纹理 */
+body::before{
+  content:"";position:fixed;inset:0;pointer-events:none;z-index:0;opacity:.5;
+  background-image:radial-gradient(var(--line) 1px,transparent 1px);
+  background-size:28px 28px;
+  mask-image:radial-gradient(ellipse 90% 60% at 50% 0%,black 0%,transparent 70%);
+}
+.wrap{max-width:1080px;margin:0 auto;padding:0 24px;position:relative;z-index:1}
+::selection{background:var(--accent);color:#fff}
+
+/* ============ 导航 ============ */
+nav{
+  position:sticky;top:0;z-index:100;
+  background:color-mix(in srgb,var(--bg) 82%,transparent);
+  backdrop-filter:blur(12px);-webkit-backdrop-filter:blur(12px);
+  border-bottom:1px solid transparent;
+  transition:border-color .3s;
+}
+nav.scrolled{border-bottom-color:var(--line)}
+.nav-inner{max-width:1080px;margin:0 auto;padding:0 24px;height:60px;display:flex;align-items:center;gap:24px}
+.logo{display:flex;align-items:center;gap:11px;text-decoration:none;color:var(--ink);font-weight:700;font-size:19px;letter-spacing:2px}
+.logo-ic{width:34px;height:34px;border-radius:9px;display:block;box-shadow:0 2px 8px -2px rgba(28,28,28,.35)}
+.nav-links{display:flex;gap:22px;margin-left:auto;align-items:center}
+.nav-links a{color:var(--ink-2);text-decoration:none;font-size:14.5px;transition:color .2s;letter-spacing:.5px}
+.nav-links a:not(.nav-cta):hover{color:var(--accent)}
+/* 统一导航按钮尺寸:CTA 与主题按钮同为 36px 高 */
+.nav-cta{
+  display:inline-flex;align-items:center;gap:7px;height:36px;
+  background:var(--ink);color:var(--bg)!important;
+  padding:0 15px;border-radius:99px;font-size:14px;font-weight:600;
+  transition:transform .15s,opacity .2s;
+}
+.nav-cta:hover{transform:translateY(-1px);opacity:.9}
+.icon-btn{
+  width:36px;height:36px;border-radius:50%;border:1px solid var(--line-strong);
+  background:var(--surface);color:var(--ink);cursor:pointer;font-size:16px;
+  display:grid;place-items:center;transition:transform .15s,border-color .2s;flex-shrink:0;
+}
+.icon-btn:hover{transform:rotate(15deg);border-color:var(--accent)}
+@media(max-width:720px){.nav-links a:not(.nav-cta){display:none}}
+
+/* ============ Hero ============ */
+.hero{padding:76px 0 40px;display:grid;grid-template-columns:1.05fr .95fr;gap:48px;align-items:center}
+@media(max-width:880px){.hero{grid-template-columns:1fr;padding-top:48px}}
+.badge{
+  display:inline-flex;align-items:center;gap:8px;
+  font-size:13px;color:var(--accent-ink);background:var(--accent-soft);
+  border:1px solid color-mix(in srgb,var(--accent) 25%,transparent);
+  padding:5px 14px;border-radius:99px;letter-spacing:.5px;margin-bottom:22px;
+}
+.badge .dot{width:6px;height:6px;border-radius:50%;background:var(--accent);animation:pulse 2.2s infinite}
+@keyframes pulse{0%,100%{opacity:1}50%{opacity:.35}}
+h1{
+  font-family:var(--serif);font-size:clamp(40px,5.6vw,62px);font-weight:700;
+  line-height:1.22;letter-spacing:1px;margin-bottom:18px;
+}
+h1 .em{color:var(--accent);position:relative}
+h1 .em::after{
+  content:"";position:absolute;left:2px;right:2px;bottom:6px;height:10px;
+  background:var(--accent);opacity:.14;border-radius:3px;z-index:-1;
+}
+.hero-sub{font-size:17px;color:var(--ink-2);max-width:30em;margin-bottom:34px}
+.hero-actions{display:flex;gap:14px;flex-wrap:wrap;align-items:center}
+.btn{
+  display:inline-flex;align-items:center;gap:9px;text-decoration:none;
+  padding:13px 26px;border-radius:12px;font-size:15.5px;font-weight:600;
+  transition:transform .15s,box-shadow .2s,background .2s;
+}
+.btn-primary{background:var(--accent);color:#fff;box-shadow:0 6px 18px -6px rgba(185,56,38,.45)}
+.btn-primary:hover{transform:translateY(-2px);box-shadow:0 10px 26px -8px rgba(185,56,38,.55);background:var(--accent-ink)}
+.btn-ghost{background:var(--surface);color:var(--ink);border:1px solid var(--line-strong)}
+.btn-ghost:hover{transform:translateY(-2px);border-color:var(--accent);color:var(--accent)}
+.hero-meta{margin-top:26px;display:flex;gap:18px;flex-wrap:wrap;font-size:13.5px;color:var(--ink-3)}
+.hero-meta span{display:inline-flex;align-items:center;gap:6px}
+.hero-meta svg{width:14px;height:14px;stroke:var(--accent);flex-shrink:0}
+
+/* ============ 实机手机(真截图) ============ */
+.hero-visual{position:relative;display:grid;place-items:center;min-height:560px}
+@media(max-width:880px){.hero-visual{min-height:auto;margin-top:12px}}
+.phone{
+  width:272px;border-radius:36px;position:relative;overflow:hidden;
+  background:var(--ink);padding:9px;
+  box-shadow:var(--shadow-lift),inset 0 0 0 2px rgba(255,255,255,.06);
+  transition:transform .5s ease;
+}
+.phone img{width:100%;height:auto;display:block;border-radius:28px;background:var(--bg-soft)}
+.phone-main{transform:rotate(-2.5deg);z-index:1}
+.phone-main:hover{transform:rotate(-1deg) translateY(-4px)}
+.phone-back{
+  position:absolute;width:216px;right:4%;top:50%;margin-top:-210px;
+  transform:rotate(3deg);z-index:0;opacity:.94;
+}
+.phone-back:hover{transform:rotate(1.5deg) translateY(-4px)}
+@media(max-width:880px){.phone-back{display:none}}
+.shot-cap{
+  position:absolute;left:50%;bottom:10px;transform:translateX(-50%);
+  font-size:11px;color:var(--ink-3);background:color-mix(in srgb,var(--bg) 88%,transparent);
+  padding:2px 12px;border-radius:99px;white-space:nowrap;pointer-events:none;
+}
+
+/* ============ 通用 section ============ */
+.section{padding:76px 0}
+.section-head{margin-bottom:44px}
+.section-head .kicker{font-family:var(--mono);font-size:12.5px;color:var(--accent);letter-spacing:3px;margin-bottom:10px}
+.section-head h2{font-family:var(--serif);font-size:clamp(28px,3.6vw,40px);letter-spacing:1px;line-height:1.3}
+.section-head p{color:var(--ink-2);margin-top:10px;font-size:15.5px;max-width:36em}
+
+/* ============ 实机一览 ============ */
+.shots{display:grid;grid-template-columns:repeat(4,1fr);gap:16px}
+@media(max-width:880px){
+  .shots{display:flex;overflow-x:auto;scroll-snap-type:x mandatory;padding-bottom:10px;margin:0 -24px;padding-left:24px;padding-right:24px}
+  .shots .shot{flex:0 0 200px;scroll-snap-align:start}
+}
+.shot{position:relative}
+.shot .frame{
+  border-radius:22px;background:var(--ink);padding:7px;
+  box-shadow:var(--shadow),inset 0 0 0 1.5px rgba(255,255,255,.05);
+  transition:transform .25s,box-shadow .25s;
+}
+.shot:hover .frame{transform:translateY(-5px);box-shadow:var(--shadow-lift)}
+.shot img{width:100%;height:auto;display:block;border-radius:16px;background:var(--bg-soft)}
+.shot figcaption{margin-top:12px;font-size:13.5px;color:var(--ink-2);text-align:center;letter-spacing:.5px}
+.shot figcaption b{color:var(--ink);display:block;font-size:14.5px}
+
+/* ============ 功能卡片 ============ */
+.grid{display:grid;grid-template-columns:repeat(4,1fr);gap:16px}
+@media(max-width:980px){.grid{grid-template-columns:repeat(2,1fr)}}
+@media(max-width:560px){.grid{grid-template-columns:1fr}}
+.card{
+  background:var(--surface);border:1px solid var(--line);border-radius:var(--radius);
+  padding:24px 22px;transition:transform .2s,box-shadow .25s,border-color .2s;
+  position:relative;overflow:hidden;
+  display:flex;flex-direction:column;
+}
+.card:hover{transform:translateY(-4px);box-shadow:var(--shadow-lift);border-color:var(--line-strong)}
+.card::before{
+  content:"";position:absolute;top:0;left:0;right:0;height:3px;
+  background:var(--accent);transform:scaleX(0);transform-origin:left;transition:transform .3s;
+}
+.card:hover::before{transform:scaleX(1)}
+.card .ic{
+  width:42px;height:42px;border-radius:11px;background:var(--accent-soft);
+  display:grid;place-items:center;margin-bottom:16px;
+}
+.card .ic svg{width:21px;height:21px;stroke:var(--accent);fill:none;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
+.card h3{font-size:16px;letter-spacing:.5px;margin-bottom:7px}
+.card p{font-size:13.5px;color:var(--ink-2);line-height:1.75;margin-bottom:12px}
+.card .tag{
+  align-self:flex-start;margin-top:auto;font-family:var(--mono);font-size:10.5px;
+  color:var(--accent-ink);background:var(--accent-soft);padding:3px 9px;border-radius:6px;letter-spacing:.5px;
+}
+
+/* ============ 定价 ============ */
+.pricing{display:grid;grid-template-columns:1.1fr .9fr;gap:16px;align-items:stretch}
+@media(max-width:880px){.pricing{grid-template-columns:1fr}}
+.price-card{
+  background:var(--surface);border:1px solid var(--line);border-radius:20px;
+  padding:30px 30px 26px;position:relative;overflow:hidden;
+  transition:transform .2s,box-shadow .25s;
+}
+.price-card:hover{transform:translateY(-4px);box-shadow:var(--shadow-lift)}
+.price-card.pro{border-color:color-mix(in srgb,var(--accent) 40%,transparent);box-shadow:0 0 0 1px color-mix(in srgb,var(--accent) 18%,transparent) inset}
+.price-card .plan{font-size:13px;letter-spacing:2px;color:var(--ink-3);margin-bottom:6px}
+.price-card .amount{font-family:var(--serif);font-size:46px;font-weight:700;color:var(--accent);line-height:1.1}
+.price-card .amount small{font-size:20px;font-weight:600}
+.price-card .terms{margin:14px 0 4px;font-size:14px;color:var(--ink-2);line-height:1.9}
+.price-card .terms b{color:var(--ink)}
+.price-card .quote{
+  margin-top:14px;font-size:13px;color:var(--ink-3);
+  border-left:3px solid var(--line-strong);padding:4px 0 4px 14px;font-family:var(--serif);
+}
+.price-card .note{
+  display:inline-block;margin-top:16px;font-size:12px;color:var(--green);
+  background:var(--green-soft);padding:5px 12px;border-radius:8px;
+}
+.price-card .ribbon{
+  position:absolute;top:0;right:0;background:var(--accent);color:#fff;
+  font-size:11.5px;letter-spacing:1px;padding:5px 14px;border-radius:0 0 0 10px;
+}
+
+/* ============ 终端 ============ */
+.term{
+  background:var(--term-bg);border-radius:var(--radius);overflow:hidden;
+  box-shadow:var(--shadow-lift);border:1px solid rgba(255,255,255,.06);
+}
+.term-bar{
+  height:42px;display:flex;align-items:center;gap:7px;padding:0 16px;
+  background:rgba(255,255,255,.045);border-bottom:1px solid rgba(255,255,255,.06);
+}
+.term-bar i{width:11px;height:11px;border-radius:50%;display:block}
+.term-bar i:nth-child(1){background:#ff5f57}.term-bar i:nth-child(2){background:#febc2e}.term-bar i:nth-child(3){background:#28c840}
+.term-bar span{margin-left:10px;font-family:var(--mono);font-size:12px;color:#8a877c}
+.term-body{padding:22px 26px;font-family:var(--mono);font-size:13.5px;line-height:2.05;color:var(--term-text);overflow-x:auto}
+.term-body .p{color:var(--term-green)}
+.term-body .cmd{color:#e8e5da}
+.term-body .plus{color:var(--term-green)}
+.term-body .tilde{color:#d4a548}
+.term-body .dim{color:var(--term-muted)}
+.term-body .cur{display:inline-block;width:8px;height:16px;background:var(--term-green);vertical-align:-2px;animation:blink 1.1s steps(1) infinite}
+@keyframes blink{50%{opacity:0}}
+
+/* ============ 展示条 ============ */
+.strip{
+  display:grid;grid-template-columns:repeat(3,1fr);gap:16px;margin-top:16px;
+}
+@media(max-width:880px){.strip{grid-template-columns:1fr}}
+.strip .cell{
+  border:1px dashed var(--line-strong);border-radius:var(--radius);
+  padding:20px 22px;text-align:center;
+}
+.strip .cell b{font-family:var(--serif);font-size:26px;display:block;color:var(--accent)}
+.strip .cell span{font-size:13px;color:var(--ink-2)}
+
+/* ============ 下载区 ============ */
+.dl{
+  background:var(--surface);border:1px solid var(--line);border-radius:20px;
+  padding:44px 40px;display:grid;grid-template-columns:1fr auto;gap:28px;align-items:center;
+  box-shadow:var(--shadow);position:relative;overflow:hidden;
+}
+@media(max-width:820px){.dl{grid-template-columns:1fr;padding:32px 26px}}
+.dl::after{
+  content:"漫";position:absolute;right:-30px;bottom:-56px;font-family:var(--serif);
+  font-size:220px;color:var(--accent);opacity:.055;line-height:1;pointer-events:none;
+}
+.dl h2{font-family:var(--serif);font-size:30px;margin-bottom:10px;letter-spacing:1px}
+.dl p{color:var(--ink-2);font-size:14.5px;max-width:36em}
+.dl .ver{display:flex;gap:14px;margin-top:16px;flex-wrap:wrap}
+.dl .ver span{font-family:var(--mono);font-size:12px;color:var(--ink-2);background:var(--bg);border:1px solid var(--line);padding:5px 12px;border-radius:8px}
+.dl .btn{padding:15px 30px;font-size:16px}
+.dl-btns{display:flex;flex-direction:column;gap:12px;align-items:stretch}
+.dl .btn .dl-badge{font-size:11px;font-weight:600;padding:3px 9px;border-radius:7px;background:rgba(255,255,255,.24);letter-spacing:1px}
+@media(max-width:820px){.dl-btns{flex-direction:row;flex-wrap:wrap}}
+.dl .free-line{margin-top:14px;font-size:13px;color:var(--ink-3)}
+.dl .free-line a{color:var(--green);text-decoration:none;border-bottom:1px dotted currentColor}
+
+/* ============ 页脚 ============ */
+footer{border-top:1px solid var(--line);padding:36px 0 44px;margin-top:20px}
+.foot{display:flex;justify-content:space-between;align-items:center;gap:16px;flex-wrap:wrap;font-size:13.5px;color:var(--ink-3)}
+.foot a{color:var(--ink-2);text-decoration:none;border-bottom:1px dotted var(--line-strong);transition:color .2s}
+.foot a:hover{color:var(--accent)}
+.foot .note{max-width:42em;font-size:12.5px;line-height:1.8}
+
+/* ============ 动效 ============ */
+.reveal{opacity:0;transform:translateY(22px);transition:opacity .7s ease,transform .7s ease}
+.reveal.in{opacity:1;transform:none}
+@media(prefers-reduced-motion:reduce){
+  .reveal{opacity:1;transform:none;transition:none}
+  .badge .dot,.cur{animation:none}
+  html{scroll-behavior:auto}
+}
+</style>
+</head>
+<body>
+
+<nav id="nav">
+  <div class="nav-inner">
+    <a class="logo" href="#"><img class="logo-ic" src="app-icon.png" alt="漫读应用图标">漫读</a>
+    <div class="nav-links">
+      <a href="#shots">实机</a>
+      <a href="#features">功能</a>
+      <a href="#pricing">定价</a>
+      <a href="#changelog">更新日志</a>
+      <a href="#download" class="nav-cta">
+        <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M12 3v13m0 0l-5-5m5 5l5-5M4 21h16"/></svg>
+        获取 APK
+      </a>
+      <button class="icon-btn" id="themeBtn" title="切换明暗" aria-label="切换明暗模式">☾</button>
+    </div>
+  </div>
+</nav>
+
+<!-- ================= HERO ================= -->
+<header class="wrap hero">
+  <div>
+    <div class="badge"><span class="dot"></span>v1.62.8 · 2026-11-30 更新</div>
+    <h1>你的整个书架,<br>装进<span class="em">每一块屏幕</span></h1>
+    <p class="hero-sub">漫读是一款本地优先的安卓漫画阅读器——手机、折叠屏、平板、墨水屏全适配,直连网盘与 NAS,无广告、不登录,阅读数据只留在你的设备里。小说引擎也在路上。</p>
+    <div class="hero-actions">
+      <a class="btn btn-primary" href="#download">
+        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M12 3v13m0 0l-5-5m5 5l5-5M4 21h16"/></svg>
+        获取漫读
+      </a>
+      <a class="btn btn-ghost" href="#shots">看实机界面</a>
+    </div>
+    <div class="hero-meta">
+      <span><svg viewBox="0 0 24 24" fill="none" stroke-width="2"><path d="M5 12h14M12 5l7 7-7 7"/></svg>手机 · 折叠屏 · 平板 · 墨水屏</span>
+      <span><svg viewBox="0 0 24 24" fill="none" stroke-width="2"><path d="M5 12h14M12 5l7 7-7 7"/></svg>无广告 · 不登录</span>
+      <span><svg viewBox="0 0 24 24" fill="none" stroke-width="2"><path d="M5 12h14M12 5l7 7-7 7"/></svg>纯本地阅读器 · 不内置任何资源</span>
+    </div>
+  </div>
+
+  <div class="hero-visual">
+    <div class="phone phone-back">
+      <img src="screenshots/enhance.jpg" alt="漫读阅读器画质增强面板实机截图" width="720" height="1600">
+      <span class="shot-cap">画质增强</span>
+    </div>
+    <div class="phone phone-main">
+      <img src="screenshots/shelf-manga.jpg" alt="漫读漫画书架实机截图:筛选标签与继续阅读卡片" width="720" height="1600">
+      <span class="shot-cap">漫画书架</span>
+    </div>
+  </div>
+</header>
+
+<!-- ================= 实机一览 ================= -->
+<section class="wrap section" id="shots">
+  <div class="section-head reveal">
+    <div class="kicker">SCREENSHOTS</div>
+    <h2>实机界面,所见即所得</h2>
+    <p>下面全部来自真机截图。<b>为避免侵权,截图中书籍的封面与书名均已替换为色块占位图</b>,界面布局与真机一致。漫读不内置、不推荐任何资源——它是一款纯本地阅读器,所有书都来自你自己的文件,或你自行配置的网盘 / NAS。</p>
+  </div>
+  <div class="shots">
+    <figure class="shot reveal">
+      <div class="frame"><img src="screenshots/shelf-manga.jpg" alt="漫画书架:筛选标签、连续阅读与继续阅读卡片" loading="lazy" width="720" height="1600"></div>
+      <figcaption><b>漫画书架</b>筛选 · 连续阅读 · 续读直达</figcaption>
+    </figure>
+    <figure class="shot reveal">
+      <div class="frame"><img src="screenshots/shelf-novel.jpg" alt="小说书架:EPUB、MOBI 藏书与开始阅读卡片" loading="lazy" width="720" height="1600"></div>
+      <figcaption><b>小说书架</b>内测中 · EPUB / MOBI · 纸感主题</figcaption>
+    </figure>
+    <figure class="shot reveal">
+      <div class="frame"><img src="screenshots/enhance.jpg" alt="阅读器内画质增强面板:CPU/GPU/NPU 与多种超分档位" loading="lazy" width="720" height="1600"></div>
+      <figcaption><b>画质增强</b>超分 · 去噪 · 多档可选</figcaption>
+    </figure>
+    <figure class="shot reveal">
+      <div class="frame"><img src="screenshots/shelf-grid.jpg" alt="漫画书架网格布局" loading="lazy" width="720" height="1600"></div>
+      <figcaption><b>网格布局</b>大量藏书同样顺手</figcaption>
+    </figure>
+  </div>
+</section>
+
+<!-- ================= 功能 ================= -->
+<section class="wrap section" id="features">
+  <div class="section-head reveal">
+    <div class="kicker">FEATURES</div>
+    <h2>认真读书,也认真读你</h2>
+    <p>每一个功能都从真实阅读场景里长出来——快速翻页不卡顿、切章不用等、老漫画看得清、私人书架没人看得见。</p>
+  </div>
+  <div class="grid">
+    <div class="card reveal">
+      <div class="ic"><svg viewBox="0 0 24 24"><path d="M14 3v5h5M14 3H7a2 2 0 00-2 2v14a2 2 0 002 2h10a2 2 0 002-2V8l-5-5z"/></svg></div>
+      <h3>全格式支持</h3>
+      <p>PDF、EPUB、MOBI、ZIP/CBZ、分卷压缩包,甚至整文件夹的散图,丢进来就能读。</p>
+      <span class="tag">PDF · EPUB · CBZ</span>
+    </div>
+    <div class="card reveal">
+      <div class="ic"><svg viewBox="0 0 24 24"><ellipse cx="12" cy="6" rx="8" ry="3"/><path d="M4 6v6c0 1.7 3.6 3 8 3s8-1.3 8-3V6M4 12v6c0 1.7 3.6 3 8 3s8-1.3 8-3v-6"/></svg></div>
+      <h3>网盘与 NAS 直连</h3>
+      <p>SMB、WebDAV、OPDS、Komga 与各大网盘。读到章末自动预载下一章,切章零等待。</p>
+      <span class="tag">SMB · WebDAV · OPDS</span>
+    </div>
+    <div class="card reveal">
+      <div class="ic"><svg viewBox="0 0 24 24"><path d="M3 12h4l2-7 4 14 2-7h6"/></svg></div>
+      <h3>画质增强</h3>
+      <p>内置超分模型(GPU/NPU 加速),把有年代感的老漫画放大修复,网点与文字依然锐利。</p>
+      <span class="tag">超分辨率</span>
+    </div>
+    <div class="card reveal">
+      <div class="ic"><svg viewBox="0 0 24 24"><rect x="3" y="3" width="7" height="7" rx="1.5"/><rect x="14" y="3" width="7" height="7" rx="1.5"/><rect x="14" y="14" width="7" height="7" rx="1.5"/><rect x="3" y="14" width="7" height="7" rx="1.5"/></svg></div>
+      <h3>逐格阅读</h3>
+      <p>像看格子一样,一格一格看双页漫画——小屏不用来回缩放,方向与节奏都跟手。</p>
+      <span class="tag">双页拆格</span>
+    </div>
+    <div class="card reveal">
+      <div class="ic"><svg viewBox="0 0 24 24"><path d="M21 11.5a8.38 8.38 0 01-8.5 8.5 8.5 8.5 0 01-3.5-.8L3 21l1.8-4.5A8.5 8.5 0 1121 11.5z"/><path d="M8 10h8M8 13.5h5"/></svg></div>
+      <h3>图片翻译</h3>
+      <p>看日文 / 英文原版漫画时自动翻译气泡,译文贴合盖住原文——外语原版也能顺畅看。</p>
+      <span class="tag">自动翻译</span>
+    </div>
+    <div class="card reveal">
+      <div class="ic"><svg viewBox="0 0 24 24"><path d="M4 19.5A2.5 2.5 0 016.5 17H20V4a2 2 0 00-2-2H6.5A2.5 2.5 0 004 4.5v15z"/><path d="M20 17v5H6.5a2.5 2.5 0 010-5"/></svg></div>
+      <h3>小说引擎 · 内测中</h3>
+      <p>小说阅读与 TTS 听书正在打磨,上线后与漫画共用同一套书架与阅读体验。</p>
+      <span class="tag">即将上线</span>
+    </div>
+    <div class="card reveal">
+      <div class="ic"><svg viewBox="0 0 24 24"><rect x="4" y="3" width="16" height="18" rx="2"/><path d="M4 9h16M4 15h16M9 3v18"/></svg></div>
+      <h3>墨水屏适配</h3>
+      <p>在支持的墨水屏设备上,可原生调用系统刷新波形(如水波纹);配合局部刷新、去残影与灰度抖动,墨水屏手机与电纸书都是主力阅读器。</p>
+      <span class="tag">E-Ink · 刷新波形</span>
+    </div>
+    <div class="card reveal">
+      <div class="ic"><svg viewBox="0 0 24 24"><rect x="5" y="11" width="14" height="9" rx="2"/><path d="M8 11V8a4 4 0 018 0v3M12 15v2"/></svg></div>
+      <h3>隐私空间</h3>
+      <p>书架长按唤出隐藏空间,双书架完全隔离,指纹/人脸解锁,密码兜底。</p>
+      <span class="tag">指纹解锁</span>
+    </div>
+    <div class="card reveal">
+      <div class="ic"><svg viewBox="0 0 24 24"><path d="M7 12a5 5 0 015-5 5 5 0 015 5 5 5 0 01-5 5 5 5 0 01-5-5z"/><path d="M12 7V3m0 18v-4M4 12H2m20 0h-2"/></svg></div>
+      <h3>WiFi 传书</h3>
+      <p>电脑浏览器扫码,书直接推到手机,不插线、不用第三方云,局域网内完成。</p>
+      <span class="tag">扫码互传</span>
+    </div>
+    <div class="card reveal">
+      <div class="ic"><svg viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="13" rx="2"/><path d="M8 21h8m-4-3v3M7 10l3 3-3 3"/></svg></div>
+      <h3>平板与折叠屏</h3>
+      <p>平板、折叠屏与横屏自动分栏;蓝牙翻页器、音量键随心映射,内置离线图文说明书。</p>
+      <span class="tag">分栏 · 按键映射</span>
+    </div>
+  </div>
+
+  <div class="strip reveal">
+    <div class="cell"><b>0</b><span>条广告,也不会有</span></div>
+    <div class="cell"><b>0</b><span>次账号登录,打开即用</span></div>
+    <div class="cell"><b>0</b><span>条阅读数据上传,只留在设备里</span></div>
+  </div>
+</section>
+
+<!-- ================= 定价 ================= -->
+<section class="wrap section" id="pricing">
+  <div class="section-head reveal">
+    <div class="kicker">PRICING</div>
+    <h2>一次买断,没有订阅</h2>
+    <p>漫读不搞广告、不做订阅制。喜欢就一次性买断,预算有限也有永久免费的选择。</p>
+  </div>
+  <div class="pricing">
+    <div class="price-card pro reveal">
+      <span class="ribbon">推荐</span>
+      <div class="plan">收费版 · 最新功能</div>
+      <div class="amount">¥ 14.9<small> 一次性付费 · 永久可用</small></div>
+      <div class="terms">
+        <b>同用户第二台 ¥9.9</b>——多设备不用重复花钱。<br>
+        一次付费,获得后续全部新版本与新功能(含内测中的小说引擎);画质增强、网盘直连、隐私空间,免费版同样具备。<br>
+        当前一次付费对应一台设备。换新设备怎么办?等用户多了,会想办法解决——<b>不会让大家一直付费</b>。
+      </div>
+      <div class="quote">"价格不高,收费实属无奈。" ——作者</div>
+    </div>
+    <div class="price-card reveal">
+      <div class="plan">1.5 免费系列</div>
+      <div class="amount" style="color:var(--green)">¥ 0<small style="color:var(--green)"> 永久免费</small></div>
+      <div class="terms">
+        <b>没有任何限制</b>,画质增强等现有功能一应俱全,基础阅读体验完全满足。<br>
+        若囊中羞涩,大可一直用下去。
+      </div>
+      <div class="note">永久免费 · 无任何限制</div>
+    </div>
+  </div>
+</section>
+
+<!-- ================= 更新日志 ================= -->
+<section class="wrap section" id="changelog">
+  <div class="section-head reveal">
+    <div class="kicker">CHANGELOG</div>
+    <h2>一直在长大的阅读器</h2>
+    <p>每个版本都直接回应用户反馈。下面是最新一版的变化,完整日志见仓库 CHANGELOG。</p>
+  </div>
+  <div class="term reveal">
+    <div class="term-bar"><i></i><i></i><i></i><span>mangareader — 更新日志</span></div>
+    <div class="term-body">
+      <div><span class="p">$</span> <span class="cmd">mangareader</span> <span class="dim">--changelog --latest</span></div>
+      <div class="dim">─── v1.62.8 · 2026-11-30 ──────────────────</div>
+      <div><span class="plus">+ 新增</span> 隐私空间「轩」:书架长按「瑾」1.5 秒进入,指纹/人脸解锁</div>
+      <div><span class="plus">+ 新增</span> 网盘切章零等待:后台自动预载下一章</div>
+      <div><span class="plus">+ 新增</span> 分卷压缩包合并阅读(实验室)</div>
+      <div><span class="plus">+ 新增</span> 内置 17 章离线图文说明书,支持全文搜索</div>
+      <div><span class="tilde">~ 修复</span> 大图/网点漫画打开闪退,现自动降级显示</div>
+      <div><span class="tilde">~ 修复</span> 网络异常时书架被误清空——检测到数据异常即跳过,绝不误删</div>
+      <div><span class="tilde">~ 修复</span> 彩色页面批量离线后变黑白的问题</div>
+      <div class="dim">─── 更早版本见 GitHub · CHANGELOG.md ──────</div>
+      <div><span class="p">$</span> <span class="cur"></span></div>
+    </div>
+  </div>
+</section>
+
+<!-- ================= 下载 ================= -->
+<section class="wrap section" id="download">
+  <div class="dl reveal">
+    <div>
+      <h2>现在开始阅读</h2>
+      <p>收费版购买后按应用内激活页指引开通;1.5 免费系列安装即用,无需激活。</p>
+      <div class="ver">
+        <span>收费版 · 一次买断</span>
+        <span>¥14.9 · 第二台 ¥9.9</span>
+        <span>Android 7.0+</span>
+      </div>
+      <div class="free-line">预算有限?从 <a href="https://github.com/IMJXXL/Mandu/releases" target="_blank" rel="noopener">GitHub</a> 下载 1.5 免费系列,永久免费、无任何限制。</div>
+    </div>
+    <div class="dl-btns">
+      <a class="btn btn-primary" href="https://gitee.com/imjxxl/mandu/releases/latest" target="_blank" rel="noopener">
+        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M12 3v13m0 0l-5-5m5 5l5-5M4 21h16"/></svg>
+        从 Gitee 下载
+        <span class="dl-badge">国内推荐</span>
+      </a>
+      <a class="btn btn-ghost" href="https://github.com/IMJXXL/Mandu/releases/latest" target="_blank" rel="noopener">
+        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M12 3v13m0 0l-5-5m5 5l5-5M4 21h16"/></svg>
+        从 GitHub Releases 下载
+      </a>
+    </div>
+  </div>
+</section>
+
+<!-- ================= 页脚 ================= -->
+<footer>
+  <div class="wrap foot">
+    <div class="note">漫读是一款纯本地阅读器:不内置、不推荐任何资源,不含任何漫画或小说内容,所有书籍均来自你自己的本地文件或你自行配置的网络存储。应用不内置广告与统计 SDK,阅读记录、书架与进度只保存在你的设备上。实机截图中的书籍封面均已用色块占位图替换,以避免侵权。请支持正版。</div>
+    <div>
+      <a href="https://github.com/IMJXXL/Mandu" target="_blank" rel="noopener">GitHub</a> ·
+      <a href="https://gitee.com/imjxxl/mandu" target="_blank" rel="noopener">Gitee</a> ·
+      <a href="#changelog">更新日志</a> ·
+      <span>© 2026 漫读</span>
+    </div>
+  </div>
+</footer>
+
+<script>
+// 明暗切换
+const btn=document.getElementById('themeBtn');
+const root=document.documentElement;
+function setTheme(t){root.setAttribute('data-theme',t);btn.textContent=t==='dark'?'☀':'☾';localStorage.setItem('mr-theme',t)}
+setTheme(localStorage.getItem('mr-theme')||(matchMedia('(prefers-color-scheme: dark)').matches?'dark':'light'));
+btn.addEventListener('click',()=>setTheme(root.getAttribute('data-theme')==='dark'?'light':'dark'));
+
+// 导航阴影
+const nav=document.getElementById('nav');
+addEventListener('scroll',()=>nav.classList.toggle('scrolled',scrollY>8),{passive:true});
+
+// 滚动浮现(已经在视口上方的内容直接显示,避免锚点跳转后空白)
+const io=new IntersectionObserver(es=>es.forEach(e=>{
+  if(e.isIntersecting){e.target.classList.add('in');io.unobserve(e.target)}
+}),{threshold:.08,rootMargin:'0px 0px -6% 0px'});
+document.querySelectorAll('.reveal').forEach((el,i)=>{
+  el.style.transitionDelay=(i%4*60)+'ms';
+  if(el.getBoundingClientRect().top<0){el.classList.add('in')}  // 已滚过视口的直接显示
+  else io.observe(el);
+});
+</script>
+</body>
+</html>

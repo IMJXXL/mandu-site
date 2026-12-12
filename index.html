@@ -4,12 +4,12 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>漫读 - 安卓漫画阅读器 | 网盘直连·画质增强·墨水屏适配</title>
-<meta name="description" content="漫读是一款不内置任何资源的纯本地安卓漫画阅读器:支持 PDF、ZIP/CBZ、EPUB、MOBI,直连你自己的网盘与 NAS,适配手机、折叠屏、平板与墨水屏,支持的设备可原生调用刷新波形,内置画质增强与隐私空间。收费版 ¥14.9 一次性买断,另有 1.5 免费系列。小说引擎即将上线。">
-<meta name="keywords" content="漫读,漫画阅读器,安卓漫画app,本地漫画,漫画app,EPUB阅读器,MOBI,WebDAV漫画,墨水屏阅读,画质增强">
+<meta name="description" content="漫读是一款不内置任何资源的纯本地安卓漫画阅读器:支持 PDF、ZIP/CBZ、EPUB、MOBI,直连你自己的网盘与 NAS,适配手机、折叠屏、平板与墨水屏,支持的设备可原生调用刷新波形,内置画质增强、书籍信息刮削、云同步与隐私空间。收费版 ¥14.9 一次性买断,另有 1.5 免费系列。小说引擎内测中。">
+<meta name="keywords" content="漫读,漫画阅读器,安卓漫画app,本地漫画,漫画app,EPUB阅读器,MOBI,WebDAV漫画,墨水屏阅读,画质增强,漫画刮削,云同步">
 <meta name="applicable-device" content="pc,mobile">
 <meta http-equiv="Cache-Control" content="no-transform">
 <meta property="og:title" content="漫读 - 安卓漫画阅读器">
-<meta property="og:description" content="网盘直连,画质增强,隐私空间。¥14.9 一次性买断,1.5 免费系列永久免费。">
+<meta property="og:description" content="网盘直连,画质增强,书籍信息刮削,云同步。¥14.9 一次性买断,1.5 免费系列永久免费。">
 <meta property="og:type" content="website">
 <meta property="og:image" content="https://imjxxl.github.io/mandu-site/app-icon.png">
 <link rel="canonical" href="https://imjxxl.github.io/mandu-site/">
@@ -314,6 +314,27 @@ footer{border-top:1px solid var(--line);padding:36px 0 44px;margin-top:20px}
 .foot a:hover{color:var(--accent)}
 .foot .note{max-width:42em;font-size:12.5px;line-height:1.8}
 
+/* ============ 宣言场景（借鉴 Lumi words scene，漫读品牌化） ============ */
+.words-scene{padding:110px 24px;display:flex;align-items:center;justify-content:center;
+  background:linear-gradient(180deg,var(--bg) 0%,var(--bg-soft) 50%,var(--bg) 100%)}
+.words-scene .words{
+  margin:0 auto;max-width:1000px;
+  font-family:var(--serif);
+  font-size:clamp(28px,4.4vw,58px);font-weight:700;line-height:1.32;letter-spacing:-.01em;
+  color:var(--ink);
+}
+.words-scene .words .w{
+  opacity:clamp(.14,calc((var(--p,1) * (var(--n) + 8) - var(--i)) / 8),1);
+  transition:color .6s ease;
+}
+.words-scene .words em{font-style:normal;color:var(--accent)}
+.words-scene .words em .w{
+  background:linear-gradient(180deg,var(--accent) 20%,var(--accent-ink) 90%);
+  -webkit-background-clip:text;background-clip:text;color:transparent;
+}
+@media(prefers-reduced-motion:reduce){
+  .words-scene .words .w{opacity:1}
+}
 /* ============ 手机端优化 ============ */
 @media(max-width:560px){
   .section{padding-top:56px;padding-bottom:56px}
@@ -364,9 +385,9 @@ footer{border-top:1px solid var(--line);padding:36px 0 44px;margin-top:20px}
 <!-- ================= HERO ================= -->
 <header class="wrap hero">
   <div>
-    <div class="badge"><span class="dot"></span>v1.62.8 · 2026-11-30 更新</div>
+    <div class="badge"><span class="dot"></span>v1.63 · 2026-12-12 更新</div>
     <h1>你的整个书架,<br>装进<span class="em">每一块屏幕</span></h1>
-    <p class="hero-sub">漫读是一款本地优先的安卓漫画阅读器——手机、折叠屏、平板、墨水屏全适配,直连网盘与 NAS,无广告、不登录,阅读数据只留在你的设备里。小说引擎也在路上。</p>
+    <p class="hero-sub">漫读是一款本地优先的安卓漫画阅读器——手机、折叠屏、平板、墨水屏全适配,直连网盘与 NAS,无广告、不登录,阅读数据只留在你的设备里。小说引擎内测中。</p>
     <div class="hero-actions">
       <a class="btn btn-primary" href="#download">
         <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M12 3v13m0 0l-5-5m5 5l5-5M4 21h16"/></svg>
@@ -392,6 +413,11 @@ footer{border-top:1px solid var(--line);padding:36px 0 44px;margin-top:20px}
     </div>
   </div>
 </header>
+
+<!-- ================= 宣言（借鉴 Lumi words scene：逐词点亮，漫读品牌化） ================= -->
+<section class="words-scene" id="manifesto" aria-label="漫读的理念">
+  <p class="words" data-words>读漫画这件小事，<em>不必交给云端</em>。漫读<em>不需要账号</em>，<em>不追踪</em>你的阅读，也不会把书架变成广告位。书籍、进度、笔记默认<em>留在本机</em>；需要同步时，连接<em>你自己的网盘</em>。</p>
+</section>
 
 <!-- ================= 实机一览 ================= -->
 <section class="wrap section" id="shots">
@@ -459,10 +485,22 @@ footer{border-top:1px solid var(--line);padding:36px 0 44px;margin-top:20px}
       <span class="tag">自动翻译</span>
     </div>
     <div class="card reveal">
+      <div class="ic"><svg viewBox="0 0 24 24"><path d="M4 19.5A2.5 2.5 0 016.5 17H20V4a2 2 0 00-2-2H6.5A2.5 2.5 0 004 4.5v15z"/><path d="M12 8v6m-3-3h6"/></svg></div>
+      <h3>书籍信息（刮削）</h3>
+      <p>联网或离线资料库自动匹配封面、评分、简介、标签——先预览候选,确认了才写入,没网也能配。</p>
+      <span class="tag">预览确认</span>
+    </div>
+    <div class="card reveal">
       <div class="ic"><svg viewBox="0 0 24 24"><path d="M4 19.5A2.5 2.5 0 016.5 17H20V4a2 2 0 00-2-2H6.5A2.5 2.5 0 004 4.5v15z"/><path d="M20 17v5H6.5a2.5 2.5 0 010-5"/></svg></div>
       <h3>小说引擎 · 内测中</h3>
       <p>小说阅读与 TTS 听书正在打磨,上线后与漫画共用同一套书架与阅读体验。</p>
       <span class="tag">即将上线</span>
+    </div>
+    <div class="card reveal">
+      <div class="ic"><svg viewBox="0 0 24 24"><path d="M17.5 19H9a7 7 0 111.8-13.76A6 6 0 0117.5 19z"/><path d="M12 11v6m0 0l-2.5-2.5M12 17l2.5-2.5"/></svg></div>
+      <h3>云同步</h3>
+      <p>用你自己的 WebDAV 网盘做中转,书架、进度、书签、设置在两台设备间同步,数据不经第三方。</p>
+      <span class="tag">WebDAV 中转</span>
     </div>
     <div class="card reveal">
       <div class="ic"><svg viewBox="0 0 24 24"><rect x="4" y="3" width="16" height="18" rx="2"/><path d="M4 9h16M4 15h16M9 3v18"/></svg></div>
@@ -539,14 +577,15 @@ footer{border-top:1px solid var(--line);padding:36px 0 44px;margin-top:20px}
     <div class="term-bar"><i></i><i></i><i></i><span>mangareader — 更新日志</span></div>
     <div class="term-body">
       <div><span class="p">$</span> <span class="cmd">mangareader</span> <span class="dim">--changelog --latest</span></div>
-      <div class="dim">─── v1.62.8 · 2026-11-30 ──────────────────</div>
-      <div><span class="plus">+ 新增</span> 隐私空间「轩」:书架长按「瑾」1.5 秒进入,指纹/人脸解锁</div>
-      <div><span class="plus">+ 新增</span> 网盘切章零等待:后台自动预载下一章</div>
-      <div><span class="plus">+ 新增</span> 分卷压缩包合并阅读(实验室)</div>
-      <div><span class="plus">+ 新增</span> 内置 17 章离线图文说明书,支持全文搜索</div>
-      <div><span class="tilde">~ 修复</span> 大图/网点漫画打开闪退,现自动降级显示</div>
-      <div><span class="tilde">~ 修复</span> 网络异常时书架被误清空——检测到数据异常即跳过,绝不误删</div>
-      <div><span class="tilde">~ 修复</span> 彩色页面批量离线后变黑白的问题</div>
+      <div class="dim">─── v1.63 · 2026-12-12 ──────────────────</div>
+      <div><span class="plus">+ 新增</span> 书籍信息刮削:联网/离线资料库匹配封面、评分、简介、标签,预览确认才写入</div>
+      <div><span class="plus">+ 新增</span> 云同步(实验室):WebDAV 网盘中转,书架/进度/书签/设置两台设备同步</div>
+      <div><span class="plus">+ 新增</span> 电脑画质增强(PC 引擎):逐页交给电脑放大,手机不再满负荷</div>
+      <div><span class="plus">+ 新增</span> 网盘新增光鸭盘;SMB 性能模式:目录/封面/开书/翻页全面提速</div>
+      <div><span class="plus">+ 内测</span> 小说引擎上线:阅读 + TTS 听书,实验室开启体验</div>
+      <div><span class="plus">+ 新增</span> 界面全面换新:首页/设置/阅读器/二级页统一新样式,开书更快</div>
+      <div><span class="tilde">~ 修复</span> SMB 卡顿重载/页序错乱、远程 PDF 颠倒卡顿、mobi 页序错位等 20 项</div>
+      <div><span class="tilde">~ 修复</span> 墨水屏缩放重影;WiFi 传书进度不显示;旧版升级闪退</div>
       <div class="dim">─── 更早版本见 GitHub · CHANGELOG.md ──────</div>
       <div><span class="p">$</span> <span class="cur"></span></div>
     </div>
@@ -594,6 +633,38 @@ footer{border-top:1px solid var(--line);padding:36px 0 44px;margin-top:20px}
 </footer>
 
 <script>
+// ── 宣言逐词点亮（借鉴 Lumi words scene；prefers-reduced-motion 降级为全部可见） ──
+(function(){
+  var el = document.querySelector('[data-words]');
+  if(!el) return;
+  var html = el.innerHTML;
+  // 拆词：保留 <em> 强调结构，把每段文字拆成 <span class="w">
+  el.querySelectorAll('em').forEach(function(em){
+    em.innerHTML = em.textContent.split('').map(function(ch,i){
+      return '<span class="w" style="--i:'+i+'">'+ch+'</span>';
+    }).join('');
+  });
+  var plain = html.replace(/<\/?(em|span)[^>]*>/g,'').replace(/\s+/g,'');
+  var total = el.textContent.replace(/\s+/g,'').length;
+  var idx = 0;
+  el.querySelectorAll('.words .w, .words em .w').forEach(function(w){
+    w.style.setProperty('--i', idx++);
+  });
+  el.style.setProperty('--n', idx);
+  var reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
+  if(reduce || !('IntersectionObserver' in window)){ el.style.setProperty('--p', 1); return; }
+  var update = function(){
+    var r = el.getBoundingClientRect();
+    var vh = innerHeight;
+    // 进度 0→1：场景从视口底部进入 到 场景中心过视口中心
+    var p = 1 - (r.bottom - vh * .55) / (r.height + vh * .5);
+    el.style.setProperty('--p', Math.min(1, Math.max(0, p)));
+  };
+  addEventListener('scroll', update, {passive:true});
+  addEventListener('resize', update);
+  update();
+})();
+
 // 明暗切换
 const btn=document.getElementById('themeBtn');
 const root=document.documentElement;

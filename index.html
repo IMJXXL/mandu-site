@@ -4,8 +4,8 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>漫读 - 安卓漫画阅读器 | 网盘直连·画质增强·墨水屏适配</title>
-<meta name="description" content="漫读是一款不内置任何资源的纯本地安卓漫画阅读器:支持 PDF、ZIP/CBZ,小说支持 EPUB、MOBI、TXT,直连你自己的网盘与 NAS,适配手机、折叠屏、平板与墨水屏,支持的设备可原生调用刷新波形,内置画质增强、书籍信息刮削、云同步与隐私空间。收费版 ¥14.9 一次性买断,另有 1.5 免费系列。小说引擎已上线:排版方向、字体管理、自动翻页、关怀模式与听书。">
-<meta name="keywords" content="漫读,漫画阅读器,安卓漫画app,本地漫画,漫画app,EPUB阅读器,MOBI,WebDAV漫画,墨水屏阅读,画质增强,漫画刮削,云同步,小说阅读器,小说竖排,自动翻页,听书">
+<meta name="description" content="漫读是一款不内置任何资源的纯本地安卓漫画阅读器:支持 PDF、ZIP/CBZ,小说支持 EPUB、MOBI、TXT,直连你自己的网盘与 NAS,适配手机、折叠屏、平板与墨水屏,支持的设备可原生调用刷新波形,内置画质增强、书籍信息刮削、云同步与隐私空间。收费版 ¥14.9 一次性买断,另有 1.5 免费系列。小说引擎已上线:排版方向、字体管理、自动翻页、关怀模式与听书;加密 PDF 支持密码打开。">
+<meta name="keywords" content="漫读,漫画阅读器,安卓漫画app,本地漫画,漫画app,EPUB阅读器,MOBI,WebDAV漫画,墨水屏阅读,画质增强,漫画刮削,云同步,小说阅读器,小说竖排,自动翻页,听书,加密PDF,PDF密码">
 <meta name="applicable-device" content="pc,mobile">
 <meta http-equiv="Cache-Control" content="no-transform">
 <meta property="og:title" content="漫读 - 安卓漫画阅读器">
@@ -385,7 +385,7 @@ footer{border-top:1px solid var(--line);padding:36px 0 44px;margin-top:20px}
 <!-- ================= HERO ================= -->
 <header class="wrap hero">
   <div>
-    <div class="badge"><span class="dot"></span>v1.64 · 2026-12-16 更新</div>
+    <div class="badge"><span class="dot"></span>v1.65 · 2026-12-24 更新</div>
     <h1>你的整个书架,<br>装进<span class="em">每一块屏幕</span></h1>
     <p class="hero-sub">漫读是一款本地优先的安卓漫画阅读器——手机、折叠屏、平板、墨水屏全适配,直连网盘与 NAS,无广告、不登录,阅读数据只留在你的设备里。小说引擎已上线,排版方向、字体管理、自动翻页、听书全齐。</p>
     <div class="hero-actions">
@@ -549,7 +549,7 @@ footer{border-top:1px solid var(--line);padding:36px 0 44px;margin-top:20px}
       <div class="amount">¥ 14.9<small> 一次性付费 · 永久可用</small></div>
       <div class="terms">
         <b>同用户第二台 ¥9.9</b>——多设备不用重复花钱。<br>
-        一次付费,获得后续全部新版本与新功能(含内测中的小说引擎);画质增强、网盘直连、隐私空间,免费版同样具备。<br>
+        一次付费,获得后续全部新版本与新功能(含小说引擎);画质增强、网盘直连、隐私空间,免费版同样具备。<br>
         当前一次付费对应一台设备。换新设备怎么办?等用户多了,会想办法解决——<b>不会让大家一直付费</b>。
       </div>
       <div class="quote">"价格不高,收费实属无奈。" ——作者</div>
@@ -577,14 +577,14 @@ footer{border-top:1px solid var(--line);padding:36px 0 44px;margin-top:20px}
     <div class="term-bar"><i></i><i></i><i></i><span>mangareader — 更新日志</span></div>
     <div class="term-body">
       <div><span class="p">$</span> <span class="cmd">mangareader</span> <span class="dim">--changelog --latest</span></div>
-      <div class="dim">─── v1.64 · 2026-12-16 ──────────────────</div>
-      <div><span class="plus">+ 新增</span> 小说排版方向:横排/竖排/跟随原书,EPUB、MOBI 切竖排真的生效</div>
-      <div><span class="plus">+ 新增</span> 字体管理/自动翻页/场景一键预设(日间/护眼/夜间/被窝)/关怀模式</div>
-      <div><span class="plus">+ 新增</span> TXT 章节规则、TXT 导出为 EPUB(带封面和目录);英文排版增强</div>
-      <div><span class="plus">+ 新增</span> 每本书记住自己的主题;小说墨水屏三档</div>
-      <div><span class="tilde">~ 修复</span> 1.63 书架/弹窗闪退;小说进度条不跟手、每次从头开始</div>
-      <div><span class="tilde">~ 修复</span> 双页闪烁、翻页转圈不停、换章灰页"已被回收"</div>
-      <div><span class="tilde">~ 修复</span> 远程书预翻失效、mobi 页数不对、仿真翻页巨图闪退,共 31 项</div>
+      <div class="dim">─── v1.65 · 2026-12-24 ──────────────────</div>
+      <div><span class="plus">+ 新增</span> 加密 PDF 支持密码打开:本地与网盘/SMB/WebDAV 远程同款流程</div>
+      <div><span class="plus">+ 新增</span> 小说 EPUB 原生引擎转正:不再加载网页,开书更快、墨水屏更轻</div>
+      <div><span class="plus">+ 新增</span> 字母排序(拼音 A–Z 中英文混排);网盘挂载目录可单独移除</div>
+      <div><span class="plus">+ 新增</span> 笔记贴图/净化规则分组/边框标注/听书聚焦暗化/划词选色/插画环绕</div>
+      <div><span class="tilde">~ 修复</span> 双页合并乱闪根修;配对灵敏度即改即生效;书脊阴影归位</div>
+      <div><span class="tilde">~ 修复</span> 网盘书切章假成功根修;1.63.0 起备份恢复被拒;画质增强冷启动闪退</div>
+      <div><span class="tilde">~ 修复</span> 批量增强被杀自动续跑;仿真+拆分组合取错页/章尾白屏,共 19 项</div>
       <div class="dim">─── 更早版本见 GitHub · CHANGELOG.md ──────</div>
       <div><span class="p">$</span> <span class="cur"></span></div>
     </div>

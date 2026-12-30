@@ -4,8 +4,8 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>漫读 - 安卓漫画阅读器 | 网盘直连·画质增强·墨水屏适配</title>
-<meta name="description" content="漫读是一款不内置任何资源的纯本地安卓漫画阅读器:支持 PDF、ZIP/CBZ,小说支持 EPUB、MOBI、TXT,直连你自己的网盘与 NAS,适配手机、折叠屏、平板与墨水屏,支持的设备可原生调用刷新波形,内置画质增强、书籍信息刮削、云同步与隐私空间。收费版 ¥14.9 一次性买断,另有 1.5 免费系列。小说引擎已上线:排版方向、字体管理、自动翻页、关怀模式与听书;加密 PDF 支持密码打开。">
-<meta name="keywords" content="漫读,漫画阅读器,安卓漫画app,本地漫画,漫画app,EPUB阅读器,MOBI,WebDAV漫画,墨水屏阅读,画质增强,漫画刮削,云同步,小说阅读器,小说竖排,自动翻页,听书,加密PDF,PDF密码">
+<meta name="description" content="漫读是一款不内置任何资源的纯本地安卓漫画阅读器:支持 PDF、ZIP/CBZ,小说支持 EPUB、MOBI、TXT,直连你自己的网盘与 NAS,适配手机、折叠屏、平板与墨水屏,支持的设备可原生调用刷新波形,内置画质增强、书籍信息刮削、云同步与隐私空间。收费版 ¥14.9 一次性买断,另有 1.5 免费系列。小说引擎已上线:排版方向、字体管理、自动翻页、关怀模式与听书;加密 PDF 与 RAR 支持密码打开,新增条漫逐格阅读与阅读报告。">
+<meta name="keywords" content="漫读,漫画阅读器,安卓漫画app,本地漫画,漫画app,EPUB阅读器,MOBI,WebDAV漫画,墨水屏阅读,画质增强,漫画刮削,云同步,小说阅读器,小说竖排,自动翻页,听书,加密PDF,PDF密码,条漫逐格,加密RAR,阅读报告">
 <meta name="applicable-device" content="pc,mobile">
 <meta http-equiv="Cache-Control" content="no-transform">
 <meta property="og:title" content="漫读 - 安卓漫画阅读器">
@@ -385,7 +385,7 @@ footer{border-top:1px solid var(--line);padding:36px 0 44px;margin-top:20px}
 <!-- ================= HERO ================= -->
 <header class="wrap hero">
   <div>
-    <div class="badge"><span class="dot"></span>v1.65 · 2026-12-24 更新</div>
+    <div class="badge"><span class="dot"></span>v1.66 · 2026-12-30 更新</div>
     <h1>你的整个书架,<br>装进<span class="em">每一块屏幕</span></h1>
     <p class="hero-sub">漫读是一款本地优先的安卓漫画阅读器——手机、折叠屏、平板、墨水屏全适配,直连网盘与 NAS,无广告、不登录,阅读数据只留在你的设备里。小说引擎已上线,排版方向、字体管理、自动翻页、听书全齐。</p>
     <div class="hero-actions">
@@ -577,14 +577,14 @@ footer{border-top:1px solid var(--line);padding:36px 0 44px;margin-top:20px}
     <div class="term-bar"><i></i><i></i><i></i><span>mangareader — 更新日志</span></div>
     <div class="term-body">
       <div><span class="p">$</span> <span class="cmd">mangareader</span> <span class="dim">--changelog --latest</span></div>
-      <div class="dim">─── v1.65 · 2026-12-24 ──────────────────</div>
-      <div><span class="plus">+ 新增</span> 加密 PDF 支持密码打开:本地与网盘/SMB/WebDAV 远程同款流程</div>
-      <div><span class="plus">+ 新增</span> 小说 EPUB 原生引擎转正:不再加载网页,开书更快、墨水屏更轻</div>
-      <div><span class="plus">+ 新增</span> 字母排序(拼音 A–Z 中英文混排);网盘挂载目录可单独移除</div>
-      <div><span class="plus">+ 新增</span> 笔记贴图/净化规则分组/边框标注/听书聚焦暗化/划词选色/插画环绕</div>
-      <div><span class="tilde">~ 修复</span> 双页合并乱闪根修;配对灵敏度即改即生效;书脊阴影归位</div>
-      <div><span class="tilde">~ 修复</span> 网盘书切章假成功根修;1.63.0 起备份恢复被拒;画质增强冷启动闪退</div>
-      <div><span class="tilde">~ 修复</span> 批量增强被杀自动续跑;仿真+拆分组合取错页/章尾白屏,共 19 项</div>
+      <div class="dim">─── v1.66 · 2026-12-30 ──────────────────</div>
+      <div><span class="plus">+ 新增</span> 条漫逐格阅读:长条漫画自动按分镜切格,一屏一格上下滑,小屏看得清</div>
+      <div><span class="plus">+ 新增</span> 加密 RAR 支持:RAR5/加密/分卷都能打开,密码弹窗与 ZIP 同款</div>
+      <div><span class="plus">+ 新增</span> 天玑机型画质增强重做,新增骁龙 8 Gen 6;电脑引擎新增连接诊断/全屏对比</div>
+      <div><span class="plus">+ 新增</span> 我的阅读报告+统计分漫画/小说看;书架字母排序提速 651 本 13 秒→1 秒</div>
+      <div><span class="tilde">~ 修复</span> 仿真翻页一批老问题:落地闪白闪黑/动画被打断/自动翻页方向倒退</div>
+      <div><span class="tilde">~ 修复</span> 网盘一批:百度网盘浏览目录卡死/封面大量加载失败/读完一卷翻不过去</div>
+      <div><span class="tilde">~ 修复</span> EPUB 排版范围错位/整块分不出页;进书首次翻页无纸声,共 30 项</div>
       <div class="dim">─── 更早版本见 GitHub · CHANGELOG.md ──────</div>
       <div><span class="p">$</span> <span class="cur"></span></div>
     </div>
